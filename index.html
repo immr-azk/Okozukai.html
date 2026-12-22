@@ -546,7 +546,6 @@
       <section class="card" id="parentPanel" hidden aria-label="おうちの人モード">
         <div class="parent-head">
           <h2>おうちの人モード</h2>
-          <button type="button" class="btn" id="closeParentBtn">とじる</button>
         </div>
         <div class="result" id="parentMsg" aria-live="polite"></div>
 
@@ -586,7 +585,7 @@
           <div class="parent-sub" data-sub="add">
           <h3>ポイントを増やす（お小遣い）</h3>
           <form id="addForm">
-            <label for="addAmount">増やすポイント
+            <label for="addAmount">
               <span class="input-row">
                 <input id="addAmount" aria-label="増やすポイント" type="number" inputmode="numeric" min="1" step="1" placeholder="例：500" />
                 <span class="unit">ポイント</span>
@@ -597,12 +596,10 @@
               <button type="button" class="chip" data-add-chip="50">+50</button>
               <button type="button" class="chip" data-add-chip="100">+100</button>
               <button type="button" class="chip" data-add-chip="500">+500</button>
-              <button type="button" class="chip" data-add-chip="1000">+1,000</button>
             </div>
             <label for="addMemo">メモ（任意）
               <input id="addMemo" aria-label="増やすときのメモ" type="text" maxlength="40" placeholder="例：今週のお小遣い" />
             </label>
-            <button type="submit" class="btn primary big">増やす</button>
           </form>
 
           </div>
@@ -700,6 +697,9 @@
             </div>
           </div>
 
+          </div>
+          <div class="lock-row" id="addActionRow">
+            <button type="submit" form="addForm" class="btn primary big">増やす</button>
           </div>
           <div class="lock-row">
             <button type="button" class="btn primary big" id="lockBtn">おわる（ロックする）</button>
@@ -870,7 +870,7 @@
           "spendSeg", "shortfallSeg", "goalLine", "goalTag",
           "legendBlue", "legendRed", "legendCap",
           "checkPrice", "checkBtn", "checkResult", "clearPreviewBtn",
-          "parentBtn", "parentPanel", "closeParentBtn", "balanceCard", "checkCard", "localCard", "visualCard",
+          "parentBtn", "parentPanel", "balanceCard", "checkCard", "localCard", "visualCard",
           "pinSetupForm", "pinEntryForm", "parentControls", "parentMsg",
           "useHint", "capacityInput", "goalNameInput", "goalPointsInput",
           "historyList", "historyEmpty", "undoBtn",
@@ -1078,6 +1078,8 @@
           document.querySelectorAll("[data-sub-btn]").forEach(function (btn) {
             btn.setAttribute("aria-pressed", btn.getAttribute("data-sub-btn") === name ? "true" : "false");
           });
+          var addRow = document.getElementById("addActionRow");
+          if (addRow) addRow.hidden = name !== "add";
         }
         function setView(name) {
           if (currentView === "parent" && name !== "parent" && unlocked) {
@@ -1110,7 +1112,6 @@
           });
         });
         els.parentBtn.addEventListener("click", function () { setView("parent"); });
-        els.closeParentBtn.addEventListener("click", function () { setView("home"); });
         document.getElementById("lockBtn").addEventListener("click", function () {
           unlocked = false;
           setView("home");
