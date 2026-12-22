@@ -345,9 +345,145 @@
         .wrap { padding-top: 28px; }
         .square { width: min(100%, 460px, 58dvh); }
       }
+
+      /* --- no-scroll layout with floating menu --- */
+      html, body { height: 100%; }
+      body { height: 100dvh; overflow: hidden; padding-bottom: 0; }
+      .wrap {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+      .top { margin-bottom: 8px; align-items: center; }
+      h1 { font-size: 1.3rem; margin: 0; }
+      .sub { font-size: 0.9rem; }
+      .parent-btn { display: none; }
+      .warn { margin-bottom: 8px; padding: 8px 12px; font-size: 0.9rem; }
+      .card { padding: 14px; margin-bottom: 10px; }
+      .balance-card { padding: 10px 14px 8px; }
+      .balance-num { font-size: clamp(2.1rem, 11vw, 3.1rem); }
+      .goal-msg { font-size: 0.98rem; }
+      .visual { padding: 12px 14px 10px; }
+      .square { width: min(100%, 400px, 43dvh); }
+      body[data-view="check"] .square { width: min(68vw, 260px, 25dvh); }
+      body[data-view="check"] .legend { display: none; }
+      body[data-view="check"] #checkCard { order: 1; }
+      body[data-view="check"] #visualCard { order: 2; }
+      body[data-view="check"] .result { font-size: 0.95rem; }
+      body[data-view="check"] .capacity-note { display: none; }
+      .legend { margin-top: 9px; font-size: 0.94rem; gap: 4px 16px; }
+      .result { margin-top: 9px; padding: 10px 13px; font-size: 1rem; }
+      #clearPreviewBtn { margin-top: 8px; min-height: 46px; padding: 8px 16px; }
+      h2 { font-size: 1.15rem; margin-bottom: 8px; }
+      h3 { margin: 2px 0 8px; }
+      label { margin-bottom: 9px; }
+      input[type="number"], input[type="text"], input[type="password"] { min-height: 50px; }
+      .chips { margin-bottom: 10px; }
+      .chip { min-height: 44px; }
+      .btn { min-height: 48px; padding: 10px 16px; }
+      .btn.big { min-height: 54px; font-size: 1.12rem; }
+      footer { display: none; }
+      #parentPanel {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+      }
+      #parentMsg { position: static; margin: 8px 0; }
+      #parentControls {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .sub-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .sub-tab {
+        min-height: 44px;
+        padding: 7px 4px;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        font-weight: 800;
+        font-size: 0.92rem;
+      }
+      .sub-tab[aria-pressed="true"] {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #ffffff;
+      }
+      .parent-sub {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 2px;
+      }
+      .parent-sub .divider { display: none; }
+      .history li { padding: 8px 2px; }
+      .lock-row { margin-top: 10px; }
+      .lock-row .btn { min-height: 50px; }
+      #localCard {
+        box-shadow: none;
+        border: none;
+        padding: 14px 0 0;
+        margin: 14px 0 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .floating-menu {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        display: flex;
+        gap: 4px;
+        padding: 6px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 32px rgba(23, 45, 82, 0.28);
+        max-width: calc(100vw - 20px);
+      }
+      .floating-menu button {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        border-radius: 999px;
+        min-height: 56px;
+        padding: 6px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font-weight: 800;
+        font-size: 0.86rem;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .floating-menu button svg { width: 22px; height: 22px; }
+      .floating-menu button[aria-pressed="true"] {
+        background: var(--blue);
+        color: #ffffff;
+      }
+      @media (max-height: 640px) {
+        .sub { display: none; }
+        .square { width: min(100%, 400px, 38dvh); }
+        body[data-view="check"] .square { width: min(62vw, 220px, 21dvh); }
+        .balance-num { font-size: 2rem; }
+      }
     </style>
   </head>
-  <body>
+  <body data-view="home">
     <main class="wrap">
       <header class="top">
         <div>
@@ -365,7 +501,7 @@
         SafariやChromeなどのブラウザで開いてください。
       </div>
 
-      <section class="card balance-card" aria-label="いま使えるポイント">
+      <section class="card balance-card" id="balanceCard" aria-label="いま使えるポイント">
         <div class="balance-label">いま つかえる</div>
         <div class="balance-num"><span id="balanceNum">0</span><span class="unit">ポイント</span></div>
         <div class="goal-msg" id="goalMsg"></div>
@@ -389,7 +525,7 @@
         <button type="button" class="btn" id="clearPreviewBtn" hidden>もとの表示にもどす</button>
       </section>
 
-      <section class="card" aria-label="買えるか確認">
+      <section class="card" id="checkCard" aria-label="買えるか確認" hidden>
         <h2>これ、買える？</h2>
         <label for="checkPrice">
           ほしいものの ポイント
@@ -439,6 +575,15 @@
         </form>
 
         <div id="parentControls" hidden>
+          <nav class="sub-tabs" id="parentSubTabs" aria-label="おうちの人メニュー">
+            <button type="button" class="sub-tab" data-sub-btn="add" aria-pressed="true">ふやす</button>
+            <button type="button" class="sub-tab" data-sub-btn="use" aria-pressed="false">つかう</button>
+            <button type="button" class="sub-tab" data-sub-btn="settings" aria-pressed="false">せってい</button>
+            <button type="button" class="sub-tab" data-sub-btn="history" aria-pressed="false">きろく</button>
+            <button type="button" class="sub-tab" data-sub-btn="backup" aria-pressed="false">バックアップ</button>
+            <button type="button" class="sub-tab" data-sub-btn="pin" aria-pressed="false">PIN・消去</button>
+          </nav>
+          <div class="parent-sub" data-sub="add">
           <h3>ポイントを増やす（お小遣い）</h3>
           <form id="addForm">
             <label for="addAmount">増やすポイント
@@ -460,7 +605,8 @@
             <button type="submit" class="btn primary big">増やす</button>
           </form>
 
-          <hr class="divider" />
+          </div>
+          <div class="parent-sub" data-sub="use" hidden>
           <h3>ポイントを使う（買い物）</h3>
           <form id="useForm">
             <label for="useAmount">使うポイント
@@ -476,7 +622,8 @@
             <button type="submit" class="btn big">使う（減らす）</button>
           </form>
 
-          <hr class="divider" />
+          </div>
+          <div class="parent-sub" data-sub="settings" hidden>
           <h3>まんたんと、ためる目標</h3>
           <form id="settingsForm">
             <label for="capacityInput">まんたん（四角ぜんぶのポイント）
@@ -501,7 +648,8 @@
             </div>
           </form>
 
-          <hr class="divider" />
+          </div>
+          <div class="parent-sub" data-sub="history" hidden>
           <h3>きろく</h3>
           <ul class="history" id="historyList"></ul>
           <p class="note" id="historyEmpty">まだきろくはありません。</p>
@@ -509,7 +657,8 @@
             <button type="button" class="btn" id="undoBtn">最後の操作を取り消す</button>
           </div>
 
-          <hr class="divider" />
+          </div>
+          <div class="parent-sub" data-sub="backup" hidden>
           <h3>バックアップと引っ越し</h3>
           <p class="note">
             ポイントはこの端末のこのブラウザの中だけに保存されます。
@@ -528,7 +677,8 @@
             </div>
           </div>
 
-          <hr class="divider" />
+          </div>
+          <div class="parent-sub" data-sub="pin" hidden>
           <h3>PINの変更とリセット</h3>
           <form id="pinChangeForm">
             <label for="pinChangeNew">新しいPIN（数字4〜8桁）
@@ -550,14 +700,15 @@
             </div>
           </div>
 
-          <div style="margin-top:22px">
+          </div>
+          <div class="lock-row">
             <button type="button" class="btn primary big" id="lockBtn">おわる（ロックする）</button>
           </div>
         </div>
 
       </section>
 
-      <section class="card" aria-label="ローカルで使う">
+      <section class="card" id="localCard" aria-label="ローカルで使う" hidden>
         <h2>ローカルで使う（おうちの人向け）</h2>
         <p>
           このアプリは1つのHTMLファイルとして保存できます。保存したファイルは、
@@ -581,6 +732,21 @@
         ポイントはこの端末のブラウザ内にだけ保存されます。サーバーには送られません。
       </footer>
     </main>
+
+    <nav class="floating-menu" aria-label="表示切り替え">
+      <button type="button" data-view-btn="home" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15h16"/></svg>
+        みる
+      </button>
+      <button type="button" data-view-btn="check" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        買える？
+      </button>
+      <button type="button" data-view-btn="parent" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        おうちの人
+      </button>
+    </nav>
 
     <script>
       (function () {
@@ -704,7 +870,7 @@
           "spendSeg", "shortfallSeg", "goalLine", "goalTag",
           "legendBlue", "legendRed", "legendCap",
           "checkPrice", "checkBtn", "checkResult", "clearPreviewBtn",
-          "parentBtn", "parentPanel", "closeParentBtn",
+          "parentBtn", "parentPanel", "closeParentBtn", "balanceCard", "checkCard", "localCard", "visualCard",
           "pinSetupForm", "pinEntryForm", "parentControls", "parentMsg",
           "useHint", "capacityInput", "goalNameInput", "goalPointsInput",
           "historyList", "historyEmpty", "undoBtn",
@@ -852,7 +1018,6 @@
             showResult(els.checkResult, "info",
               "<span class=\"big-line\">ポイントを入れてね</span>ほしいもののポイントを数字で入れて、「たしかめる」を押してね。");
             els.clearPreviewBtn.hidden = true;
-            document.getElementById("visualCard").scrollIntoView({ block: "start", behavior: "smooth" });
             return;
           }
           previewPrice = price;
@@ -870,7 +1035,6 @@
               "青いところが今ある分、赤い縞模様のところがたりない分だよ。" +
               "ためれば買えるようになるよ。");
           }
-          document.getElementById("visualCard").scrollIntoView({ block: "start", behavior: "smooth" });
         }
 
         els.checkBtn.addEventListener("click", runCheck);
@@ -897,27 +1061,62 @@
             els.goalPointsInput.value = state.goalPoints > 0 ? state.goalPoints : "";
           }
         }
-        function openParent() {
-          els.parentPanel.hidden = false;
-          els.parentBtn.setAttribute("aria-expanded", "true");
-          hideResult(els.parentMsg);
-          refreshParentPanel();
-          els.parentPanel.scrollIntoView({ block: "start", behavior: "smooth" });
+        // ----- Floating menu: switch views without scrolling -----
+        var currentView = "home";
+        var currentSub = "add";
+        // The local-file card lives inside the backup sub-panel.
+        var backupSub = document.querySelector('[data-sub="backup"]');
+        if (backupSub && els.localCard) {
+          els.localCard.hidden = false;
+          backupSub.appendChild(els.localCard);
         }
-        function closeParent() {
-          els.parentPanel.hidden = true;
-          els.parentBtn.setAttribute("aria-expanded", "false");
+        function setSub(name) {
+          currentSub = name;
+          document.querySelectorAll("[data-sub]").forEach(function (panel) {
+            panel.hidden = panel.getAttribute("data-sub") !== name;
+          });
+          document.querySelectorAll("[data-sub-btn]").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-sub-btn") === name ? "true" : "false");
+          });
         }
-        els.parentBtn.addEventListener("click", function () {
-          if (els.parentPanel.hidden) openParent(); else closeParent();
+        function setView(name) {
+          if (currentView === "parent" && name !== "parent" && unlocked) {
+            // Leaving parent mode locks it again.
+            unlocked = false;
+          }
+          currentView = name;
+          document.body.setAttribute("data-view", name);
+          els.balanceCard.hidden = name !== "home";
+          els.visualCard.hidden = name === "parent";
+          els.checkCard.hidden = name !== "check";
+          els.parentPanel.hidden = name !== "parent";
+          els.parentBtn.setAttribute("aria-expanded", name === "parent" ? "true" : "false");
+          document.querySelectorAll("[data-view-btn]").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-view-btn") === name ? "true" : "false");
+          });
+          if (name === "parent") {
+            hideResult(els.parentMsg);
+            refreshParentPanel();
+          }
+        }
+        document.querySelectorAll("[data-view-btn]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setView(btn.getAttribute("data-view-btn"));
+          });
         });
-        els.closeParentBtn.addEventListener("click", closeParent);
+        document.querySelectorAll("[data-sub-btn]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setSub(btn.getAttribute("data-sub-btn"));
+          });
+        });
+        els.parentBtn.addEventListener("click", function () { setView("parent"); });
+        els.closeParentBtn.addEventListener("click", function () { setView("home"); });
         document.getElementById("lockBtn").addEventListener("click", function () {
           unlocked = false;
-          refreshParentPanel();
-          closeParent();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          setView("home");
         });
+        setSub("add");
+        setView("home");
 
         els.pinSetupForm.addEventListener("submit", function (e) {
           e.preventDefault();

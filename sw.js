@@ -1,7 +1,7 @@
 // お小遣い管理アプリ Service Worker
 // アプリ本体だけを端末にキャッシュします。ポイントのデータは localStorage にあり、
 // ネットワークへ送信されることはありません。
-const CACHE_NAME = "okozukai-pwa-v4-real-icons";
+const CACHE_NAME = "okozukai-pwa-v5-floating-menu";
 const APP_SHELL = [
   "./",
   "./index.html",
