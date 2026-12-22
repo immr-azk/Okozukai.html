@@ -430,14 +430,6 @@
       .history li { padding: 8px 2px; }
       .lock-row { margin-top: 10px; }
       .lock-row .btn { min-height: 50px; }
-      #localCard {
-        box-shadow: none;
-        border: none;
-        padding: 14px 0 0;
-        margin: 14px 0 0;
-        border-top: 1px solid var(--line);
-        border-radius: 0;
-      }
       .floating-menu {
         position: fixed;
         left: 50%;
@@ -616,7 +608,6 @@
             <label for="useMemo">メモ（任意）
               <input id="useMemo" aria-label="使うときのメモ" type="text" maxlength="40" placeholder="例：おかしを買った" />
             </label>
-            <button type="submit" class="btn big">使う（減らす）</button>
           </form>
 
           </div>
@@ -624,7 +615,6 @@
           <h3>まんたんと、ためる目標</h3>
           <form id="settingsForm">
             <label for="capacityInput">まんたん（四角ぜんぶのポイント）
-              <span class="hint">四角の大きさは変わりません。目標の金額に近い数字にすると「あとどれくらい」が伝わりやすくなります。</span>
               <span class="input-row">
                 <input id="capacityInput" aria-label="まんたん（四角ぜんぶのポイント）" type="number" inputmode="numeric" min="1" step="1" />
                 <span class="unit">ポイント</span>
@@ -640,7 +630,6 @@
               </span>
             </label>
             <div class="btn-row">
-              <button type="submit" class="btn primary">設定を保存</button>
               <button type="button" class="btn" id="clearGoalBtn">目標を消す</button>
             </div>
           </form>
@@ -701,6 +690,12 @@
           <div class="lock-row" id="addActionRow">
             <button type="submit" form="addForm" class="btn primary big">増やす</button>
           </div>
+          <div class="lock-row" id="useActionRow" hidden>
+            <button type="submit" form="useForm" class="btn primary big">使う（減らす）</button>
+          </div>
+          <div class="lock-row" id="settingsActionRow" hidden>
+            <button type="submit" form="settingsForm" class="btn primary big">設定を保存</button>
+          </div>
           <div class="lock-row">
             <button type="button" class="btn primary big" id="lockBtn">おわる（ロックする）</button>
           </div>
@@ -708,25 +703,6 @@
 
       </section>
 
-      <section class="card" id="localCard" aria-label="ローカルで使う" hidden>
-        <h2>ローカルで使う（おうちの人向け）</h2>
-        <p>
-          このアプリは1つのHTMLファイルとして保存できます。保存したファイルは、
-          <strong>ネットワークにつながなくても</strong>開けます。ポイントは、開いた端末のブラウザの中に保存されます。
-        </p>
-        <button type="button" class="btn primary big" id="downloadAppBtn">アプリを保存する（HTML）</button>
-        <div class="result" id="downloadMsg" aria-live="polite"></div>
-        <details>
-          <summary>iPhone・Androidでの使い方と注意</summary>
-          <ol>
-            <li>上のボタンでHTMLファイルを保存します。</li>
-            <li><strong>Android：</strong>Chromeで保存したファイルを開きます。メニューからホーム画面に追加すると、アプリのように開けます。</li>
-            <li><strong>iPhone：</strong>Safariでファイルを開き、共有ボタンから「ホーム画面に追加」すると安定します。ファイルアプリのプレビュー表示では、保存が残らないことがあります。</li>
-            <li>データは「開いたブラウザごと」に別々に保存されます。保存したファイルへ移るときは、おうちの人モードのバックアップで引っ越してください。</li>
-            <li>ブラウザの履歴やサイトデータを消すと、ポイントも消えることがあります。ときどきバックアップを保存しておくと安心です。</li>
-          </ol>
-        </details>
-      </section>
 
       <footer>
         ポイントはこの端末のブラウザ内にだけ保存されます。サーバーには送られません。
@@ -752,9 +728,6 @@
       (function () {
         "use strict";
 
-        // Capture the pristine page source so the parent can download this
-        // exact app as one self-contained HTML file for offline use.
-        var APP_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
 
         var STORAGE_KEY = "okozukai-local-v1";
         var MAX_POINTS = 10000000;
@@ -870,12 +843,12 @@
           "spendSeg", "shortfallSeg", "goalLine", "goalTag",
           "legendBlue", "legendRed", "legendCap",
           "checkPrice", "checkBtn", "checkResult", "clearPreviewBtn",
-          "parentBtn", "parentPanel", "balanceCard", "checkCard", "localCard", "visualCard",
+          "parentBtn", "parentPanel", "balanceCard", "checkCard", "visualCard",
           "pinSetupForm", "pinEntryForm", "parentControls", "parentMsg",
           "useHint", "capacityInput", "goalNameInput", "goalPointsInput",
           "historyList", "historyEmpty", "undoBtn",
           "importFile", "importConfirm", "importSummary",
-          "resetConfirm", "downloadMsg"
+          "resetConfirm"
         ].forEach(function (id) { els[id] = document.getElementById(id); });
 
         if (!storageOk) els.storageWarn.hidden = false;
@@ -1064,12 +1037,6 @@
         // ----- Floating menu: switch views without scrolling -----
         var currentView = "home";
         var currentSub = "add";
-        // The local-file card lives inside the backup sub-panel.
-        var backupSub = document.querySelector('[data-sub="backup"]');
-        if (backupSub && els.localCard) {
-          els.localCard.hidden = false;
-          backupSub.appendChild(els.localCard);
-        }
         function setSub(name) {
           currentSub = name;
           document.querySelectorAll("[data-sub]").forEach(function (panel) {
@@ -1078,8 +1045,10 @@
           document.querySelectorAll("[data-sub-btn]").forEach(function (btn) {
             btn.setAttribute("aria-pressed", btn.getAttribute("data-sub-btn") === name ? "true" : "false");
           });
-          var addRow = document.getElementById("addActionRow");
-          if (addRow) addRow.hidden = name !== "add";
+          [["addActionRow", "add"], ["useActionRow", "use"], ["settingsActionRow", "settings"]].forEach(function (pair) {
+            var row = document.getElementById(pair[0]);
+            if (row) row.hidden = name !== pair[1];
+          });
         }
         function setView(name) {
           if (currentView === "parent" && name !== "parent" && unlocked) {
@@ -1397,16 +1366,6 @@
           parentMessage("ok", "すべてのデータを消しました。PINの設定からやり直せます。");
         });
 
-        // ----- Download the app itself for offline use -----
-        document.getElementById("downloadAppBtn").addEventListener("click", function () {
-          downloadBlob(
-            new Blob([APP_HTML], { type: "text/html;charset=utf-8" }),
-            "お小遣い管理アプリ.html"
-          );
-          showResult(els.downloadMsg, "info",
-            "HTMLファイルを保存しました。保存したファイルを開けば、ネットワークなしで使えます。" +
-            "ポイントは開いたブラウザごとに別々に保存されるので、移るときはおうちの人モードのバックアップを使ってください。");
-        });
 
         render();
       })();
@@ -1420,7 +1379,7 @@
           var bar = document.createElement("div");
           bar.id = "pwaBar";
           bar.setAttribute("role", "status");
-          bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#17233a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:15px;line-height:1.5;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+          bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9999;background:#17233a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:15px;line-height:1.5;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
           var text = document.createElement("span");
           text.textContent = message;
           text.style.flex = "1 1 220px";
