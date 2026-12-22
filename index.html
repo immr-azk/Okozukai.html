@@ -414,12 +414,31 @@
         cursor: pointer;
       }
       #parentMsg.show { animation: toast-in 0.25s ease; }
+      #checkResult {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: auto;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        z-index: 60;
+        height: fit-content;
+        width: fit-content;
+        max-width: min(560px, calc(100vw - 28px));
+        margin: 0;
+        padding: 10px 16px;
+        line-height: 1.45;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 14px 36px rgba(23, 45, 82, 0.32);
+        cursor: pointer;
+      }
+      #checkResult.show { animation: toast-in 0.25s ease; }
       @keyframes toast-in {
         from { opacity: 0; transform: translate(-50%, 12px); }
         to { opacity: 1; transform: translate(-50%, 0); }
       }
       @media (prefers-reduced-motion: reduce) {
-        #parentMsg.show { animation: none; }
+        #parentMsg.show, #checkResult.show { animation: none; }
       }
       #parentControls {
         flex: 1 1 auto;
@@ -1055,6 +1074,7 @@
           if (e.key === "Enter") { e.preventDefault(); runCheck(); }
         });
         els.clearPreviewBtn.addEventListener("click", clearPreview);
+        els.checkResult.addEventListener("click", clearPreview);
         document.querySelectorAll("[data-check-chip]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             els.checkPrice.value = btn.getAttribute("data-check-chip");
