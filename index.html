@@ -391,7 +391,25 @@
         flex-direction: column;
         margin-bottom: 0;
       }
-      #parentMsg { position: static; margin: 8px 0; }
+      #parentMsg {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        z-index: 60;
+        width: min(560px, calc(100vw - 28px));
+        margin: 0;
+        box-shadow: 0 14px 36px rgba(23, 45, 82, 0.32);
+        cursor: pointer;
+      }
+      #parentMsg.show { animation: toast-in 0.25s ease; }
+      @keyframes toast-in {
+        from { opacity: 0; transform: translate(-50%, 12px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #parentMsg.show { animation: none; }
+      }
       #parentControls {
         flex: 1 1 auto;
         min-height: 0;
@@ -861,9 +879,18 @@
           el.className = "result";
           el.innerHTML = "";
         }
+        var parentMsgTimer = null;
         function parentMessage(kind, text) {
           showResult(els.parentMsg, kind, text);
+          if (parentMsgTimer) window.clearTimeout(parentMsgTimer);
+          parentMsgTimer = window.setTimeout(function () {
+            hideResult(els.parentMsg);
+          }, kind === "ng" ? 5000 : 3500);
         }
+        els.parentMsg.addEventListener("click", function () {
+          if (parentMsgTimer) window.clearTimeout(parentMsgTimer);
+          hideResult(els.parentMsg);
+        });
 
         function render() {
           var balance = state.balance;
