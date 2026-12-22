@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="お小遣いのポイントを、大きさの変わらない四角の青と赤の割合で見られるローカルアプリ" />
+    <meta name="theme-color" content="#1c6fe0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="お小遣い" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFaElEQVR4nO3dv2oVQRiG8YlYWVmaIgjnAryMXIvEwnQ2KQWxM4XBa8llaH8gpEiqIAgSsNBiYFn339mddzY7833Prz6ZXdjnfLOuyTlHD78eA5Dq2dYngLoRECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECTP11v6zcX9eovX6MefTxse/e/nyzWWPcr++0B0M2bbgBp5S8oZEOlMKySgKFdG2e6BqKcuRx/e51lHn0CkM1NRE6ghjiJ1AlFP7cRRJAVEPTYoDaUHRD2WJDfEg0RIEgNi/NiTNoRSAqIeqxIaYguDZHFAjB/blg4hJhAkBATJsoDYvzxYtIsxgSAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgWfEL5yp1++X19AtOzm+e5kyqQEAhzIhm7MXE5DqgRd1Mr+C2JKcB6ekMLugwI3cBHUzn9/Vu+gUvTvfTi7vKyFdAY/UcjGbsxYMx3X557achLwFlSWfsx/sZ+RlFLp4DDdbz+3on1nNwqex3WgWyH1D/KmZM5+Cy5hsyHtBgPase0VtDlgPqXLmVBk9f/0CGGzIbUL+eJz4BJw3ZDGjzegaP+/Lrt01OY1UGAyqknsGj22vIYEBt29ZTzjmsx1pA5d9qGBtCpgIqavNqM7yRmQqorZx6otLOJxc7AZW/ebWZGUJ2Amor8+1e5lmJjARUyPjZnR3Pf7GNIWQkoLaDb/RFl3mm3dlxXHZ6cXtDyGBA05rLnDGjNYqshYWA2vvXore4fuEHQ5w/hAzsYl5+IzEau9j7q7ssqyUvVS8LE2i+/dXd4AVeOorGdkBv9QRvEyjaX90lj6Kx1BymE1U/gdJugCZG0cQ0ylWPpdug6gNSjF34wfk0tme5nT2Rxy2sLV7+6R2N250J3gOKpjMaez2C8y2sY04W7FkdBPSf6T5Ip4+ABgyGQj2DCGgYW9VMBASJu3+FJf8H6vwfdDW6mECQVB9Q+zN4Jj47rCjt8/z57u2GZ6KrPiBsy9090KIblPZ9j6s7m/mYQJBYCKiu2yBLN0DBRkDYkMGASh5CJZ9bGiMB1fiBugb2r2AmoI4y3+hlnpXITkB1DSEb4ydYCqijtLd7aeeTi6kHiSfnN+0/0nhxuhf/Fj3Xw8NOPWbGT7A3gcrfyCzVE+wF1FHCxlHCOazHYECdIbTt9TO8eUUGAwrFNGS+nmA1oFBAQ50jln9zlsZsQGGooafJqH8gq/UE2wGFoSu3dkP99Q3XE8wHFEYaWiOjwWVt1xM8BBRGrmLGjMaWMl9PMPYkekK8lv1PA44XPvmB9ViCHtKJvAQUdf6vo9HuQPne+OYoCedWKV8BhfFR1FD2NVfpRO4Cig5mlLagQ04DipqrnlyS224argNqtDs4GBPRtBFQF30s4uI5ENZDQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBsiyg7x9frXQeKMffz5fzX8wEgoSAIFkcELuYbYv2r8AEgiglIIaQVUvHT0ieQDRkT0I9gS0MovSAGEKWpI2fIE4gGrIhuZ6gb2E0VDulnpDly1ZiQ28u7vWl8JTEdKJsN9GMorpkqSfk/bonRlEVcqUT5f++sGYUUVJR8nbTOHr49bjGunCCB4mQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQ/AP+w9Q0H/012AAAAABJRU5ErkJggg==" />
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFD0lEQVR4nO3dsY7VRhSH8VlElSolFAhpH4DHyLNEpICOhhIpogtFVnmWfYzQr4RSLBVCQlohUZDCYFnr+c8dz4yv55z5fvXesSV/nLG9cLn49OVrAGIeHH0C6BdxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggPdxj0WevP+6xrBXvv/15yHG/v33XdsGLhr+yH7yJ2VFxzFpV0iYOslg6PI5JfSIN7jkoo08Xr15UrlAbB2X0rLKPqjgoo381fZTHQRlWFPdRGAdl2FLWR0kclGFRQR+b46AMu7b2wetzSNviYGxYt2l4MDkgEQekDXGwp/iQv7MwOSARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5Iu/yvCYb899fT9A88efnhPGfSoRHjOBmE+uHRQhkrjk1ZqI+Pk8gQcVQ2oVZzX4n/ONJl3F1fpj/+y283iZV99+E5jkQWJ5tY/2S0Et8bjds4omXkN5H47LoSryPE53uOdRl315c1ZZxcqu1tTSccxhEto/lRRujDWxz3rlDDgbG2XtxZH67iWJdxhoM67sNPHIeUET3Wr3//c7ZD78pJHAeWET2ijz48xHF4GdHjOujDQxxLR5XRw9GbMx9HzzeA1oeH7Tg62VAS52C6D9txLPVQxqSfM6nkJ44zu3z++OhT2J3hOJZ7SvoPa/MLOS2YWHZ5PnZ3FsNxZDp5IbeuNsLMmFiNo+Ahpf66rj+euaDR4eHh73Mk9pTo5by5ut16iGgE6XXuri8Tf4vMBKuTI9PN1e36Em4dIQVl+OA8jkn0Qub0Ec0oGpxLJuPIf06ZFYyQ+oFh/ZnFZBzFMkfI4ANjNlYcIWOEDHuHsebhaaXAzdVt5nPpmFlMhpscs5xtYuQywshxTNTlH/AOY230OAIdaMTxA32sEQck/08rZb9sy/yU73nD5IBkMo7lP2nv+Tefy3P7/MfvB55JGZNx4Dz833Pk3xYs7zN830xk8jA5+txZ+jyrTazGYeubdCzecAS7ceAMDMfR8zOL9eeUieE4sDc/cfQzPPo5k0q247h3W9rDVbl3Dnb3lODgPceTlx9afQtD83cbpssI1ifH2rHDo4fR1ZCHODrZXDxtKBMPcYQO+vBXRnATRzi0D5dlBE9xhIP6uHcUW+/101zFEWJ97JfIenFPZQR/cYTYFdqjj/WazsoILuMIoo9WiUSX8ldGcPASTIm+HJsvasEX/iXacllGcBxH+HnNou9P8ytJzxuvWUw8xzFJv1+v2Wt8lxFGiCMsrmKT38K4b2I2RByzxEaT//FxjBXHZHmN+b/sE0aMY2nka3+Sz/ccaII4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUDaEMe/bx7tdx44m+9v32X+JJMDEnFA2hYHO4t1+XtKYHIgYXMcDA+7No2NUDY56MOirWWE4m2FPmwpKCPU3HPQhxVlZYTKG1L66F9xGaH+aYU+elZTRmjyKEsffaosI7T67vOpj2evPzZZDZXqs5i0/GL8eYRQySFaNTG7+PTla9sV4QavzyERByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckP4HeeC2ga26DD8AAAAASUVORK5CYII=" />
+    <title>お小遣い管理アプリ</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3f8;
+        --card: #ffffff;
+        --card-2: #f4f8fc;
+        --text: #17233a;
+        --muted: #5a6b84;
+        --line: #d4dfec;
+        --blue: #1c6fe0;
+        --blue-deep: #1458ba;
+        --blue-soft: #e3eefc;
+        --red: #ef6a67;
+        --red-deep: #c81e1e;
+        --red-soft: #fdeceb;
+        --amber: #f5b921;
+        --green: #178a50;
+        --green-soft: #e4f5ec;
+        --shadow: 0 10px 28px rgba(23, 45, 82, 0.1);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10151d;
+          --card: #1b2330;
+          --card-2: #222d3d;
+          --text: #f1f5fa;
+          --muted: #a8b7ca;
+          --line: #334258;
+          --blue: #3b8cff;
+          --blue-deep: #2b74dd;
+          --blue-soft: #1d3352;
+          --red: #e85d5a;
+          --red-deep: #ff7a76;
+          --red-soft: #42262a;
+          --green: #4cc983;
+          --green-soft: #1e3a2c;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, select, summary { font: inherit; }
+      button { cursor: pointer; }
+      button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 2px;
+      }
+      .wrap {
+        width: min(100%, 620px);
+        margin: 0 auto;
+        padding: 18px 16px 40px;
+      }
+      .top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      h1 { font-size: 1.55rem; line-height: 1.25; margin: 2px 0 4px; letter-spacing: 0.01em; }
+      .sub { margin: 0; color: var(--muted); font-size: 0.98rem; }
+      .parent-btn {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 10px 16px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--text);
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .parent-btn svg { width: 18px; height: 18px; }
+      .warn {
+        background: #fff4d6;
+        color: #5c4300;
+        border: 2px solid var(--amber);
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) {
+        .warn { background: #3d3312; color: #ffe9a8; }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .balance-card { text-align: center; padding: 16px 18px 14px; }
+      .balance-label { color: var(--muted); font-weight: 700; font-size: 1rem; }
+      .balance-num {
+        font-size: clamp(2.6rem, 13vw, 4rem);
+        font-weight: 800;
+        line-height: 1.12;
+        color: var(--blue-deep);
+        font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-color-scheme: dark) { .balance-num { color: var(--blue); } }
+      .balance-num .unit { font-size: 1.15rem; font-weight: 700; margin-left: 6px; color: var(--muted); }
+      .goal-msg { min-height: 1.55em; font-size: 1.05rem; font-weight: 700; }
+      .goal-msg .goal-name { color: var(--blue-deep); }
+      @media (prefers-color-scheme: dark) { .goal-msg .goal-name { color: var(--blue); } }
+
+      /* --- fixed-size square: the box never grows or shrinks, only the
+             blue / red proportion inside it changes --- */
+      .visual { padding: 18px 18px 14px; }
+      .square {
+        position: relative;
+        width: min(100%, 430px, 58dvh);
+        min-width: min(100%, 260px);
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 3px solid var(--text);
+        background: var(--red);
+      }
+      .square.cannot { border-color: var(--red-deep); box-shadow: 0 0 0 4px var(--red-soft); }
+      .layer { position: absolute; left: 0; right: 0; bottom: 0; }
+      .layer.red {
+        top: 0;
+        background:
+          repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 14px, rgba(255,255,255,0) 14px 28px),
+          var(--red);
+      }
+      .layer.blue {
+        background: linear-gradient(to top, var(--blue-deep), var(--blue));
+        transition: height 0.6s ease;
+      }
+      .seg {
+        position: absolute;
+        left: 0; right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: height 0.6s ease, bottom 0.6s ease;
+        overflow: hidden;
+      }
+      .seg span {
+        font-weight: 800;
+        font-size: 1.05rem;
+        padding: 2px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #17233a;
+        white-space: nowrap;
+      }
+      .seg.spend {
+        background: repeating-linear-gradient(45deg, var(--amber) 0 16px, #2b83f6 16px 32px);
+        border-top: 3px dashed #17233a;
+        border-bottom: 3px dashed #17233a;
+      }
+      .seg.shortfall {
+        background: repeating-linear-gradient(45deg, var(--red-deep) 0 16px, #8f1212 16px 32px);
+        border-top: 3px dashed #ffffff;
+        border-bottom: 3px dashed #ffffff;
+      }
+      .gridlines {
+        position: absolute; inset: 0;
+        background: repeating-linear-gradient(to top, rgba(255,255,255,0.35) 0 2px, rgba(255,255,255,0) 2px 10%);
+        pointer-events: none;
+      }
+      .goal-line {
+        position: absolute; left: 0; right: 0;
+        border-top: 4px dashed #17233a;
+        pointer-events: none;
+      }
+      .goal-line .goal-tag {
+        position: absolute;
+        right: 8px;
+        top: -1.05em;
+        transform: translateY(-50%);
+        background: #17233a;
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        max-width: calc(100% - 16px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        justify-content: center;
+        margin-top: 14px;
+        font-size: 1rem;
+      }
+      .legend .sw {
+        display: inline-block;
+        width: 20px; height: 20px;
+        border-radius: 6px;
+        vertical-align: -4px;
+        margin-right: 7px;
+        border: 2px solid rgba(23, 35, 58, 0.35);
+      }
+      .legend .sw.blue { background: var(--blue); }
+      .legend .sw.red { background: var(--red); }
+      .legend b { font-variant-numeric: tabular-nums; }
+      .capacity-note { width: 100%; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+      h2 { font-size: 1.25rem; margin: 0 0 12px; }
+      h3 { font-size: 1.05rem; margin: 20px 0 10px; }
+      h3:first-of-type { margin-top: 4px; }
+      label { display: block; font-weight: 700; margin-bottom: 12px; }
+      label .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+      input[type="number"], input[type="text"], input[type="password"] {
+        width: 100%;
+        min-height: 56px;
+        margin-top: 6px;
+        padding: 10px 14px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        background: var(--card-2);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+      }
+      input[type="text"] { font-size: 1.05rem; }
+      .input-row { display: flex; align-items: center; gap: 10px; }
+      .input-row input { flex: 1; min-width: 0; }
+      .input-row .unit { font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+      .chip {
+        min-height: 48px;
+        min-width: 72px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 2px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .btn {
+        min-height: 52px;
+        padding: 12px 20px;
+        border-radius: 14px;
+        border: 2px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        font-weight: 800;
+        font-size: 1.02rem;
+      }
+      .btn.primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+      .btn.big { width: 100%; min-height: 60px; font-size: 1.2rem; border-radius: 16px; }
+      .btn.danger { background: var(--red-soft); border-color: var(--red); color: var(--red-deep); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn-row .btn { flex: 1 1 auto; }
+      .result {
+        margin-top: 14px;
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 1.08rem;
+        font-weight: 700;
+        display: none;
+      }
+      .result.show { display: block; }
+      .result.ok { background: var(--green-soft); color: var(--text); border: 2px solid var(--green); }
+      .result.ng { background: var(--red-soft); color: var(--text); border: 2px solid var(--red); }
+      .result.info { background: var(--blue-soft); color: var(--text); border: 2px solid var(--blue); }
+      .result .big-line { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+      #clearPreviewBtn { margin-top: 12px; width: 100%; }
+      #parentMsg { position: sticky; top: 8px; z-index: 5; margin: 12px 0; }
+
+      .parent-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .parent-head h2 { margin: 0; }
+      .note { color: var(--muted); font-size: 0.95rem; }
+      .divider { border: none; border-top: 1px solid var(--line); margin: 22px 0 4px; }
+      .history { list-style: none; margin: 0; padding: 0; }
+      .history li {
+        display: flex; justify-content: space-between; gap: 12px;
+        padding: 10px 2px;
+        border-bottom: 1px solid var(--line);
+      }
+      .history .when { color: var(--muted); font-size: 0.85rem; }
+      .history .memo { font-weight: 700; overflow-wrap: anywhere; }
+      .history .amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+      .history .amt.plus { color: var(--blue-deep); }
+      @media (prefers-color-scheme: dark) { .history .amt.plus { color: var(--blue); } }
+      .history .amt.minus { color: var(--red-deep); }
+      .history .after { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+      details { margin-top: 12px; }
+      summary {
+        min-height: 48px;
+        display: flex; align-items: center;
+        font-weight: 800; cursor: pointer;
+        padding: 6px 2px;
+      }
+      details ol, details ul { margin: 6px 0 10px; padding-left: 1.4em; }
+      details li { margin-bottom: 6px; }
+      .confirm-box {
+        border: 2px solid var(--amber);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-top: 14px;
+        background: var(--card-2);
+      }
+      footer { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 4px 8px 0; }
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .layer.blue, .seg { transition: none; }
+      }
+      @media (min-width: 760px) {
+        .wrap { padding-top: 28px; }
+        .square { width: min(100%, 460px, 58dvh); }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <div>
+          <h1>お小遣いポイント</h1>
+          <p class="sub">青いところが、いま使える分だよ</p>
+        </div>
+        <button type="button" class="parent-btn" id="parentBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          おうちの人
+        </button>
+      </header>
+
+      <div class="warn" id="storageWarn" hidden>
+        この開き方ではポイントを保存できません。画面を閉じると消えてしまいます。
+        SafariやChromeなどのブラウザで開いてください。
+      </div>
+
+      <section class="card balance-card" aria-label="いま使えるポイント">
+        <div class="balance-label">いま つかえる</div>
+        <div class="balance-num"><span id="balanceNum">0</span><span class="unit">ポイント</span></div>
+        <div class="goal-msg" id="goalMsg"></div>
+      </section>
+
+      <section class="card visual" id="visualCard" aria-label="ポイントの面積表示">
+        <div class="square" id="square" role="img" aria-label="">
+          <div class="layer red"></div>
+          <div class="seg shortfall" id="shortfallSeg" hidden><span>たりない分</span></div>
+          <div class="layer blue" id="blueLayer" style="height:0%"></div>
+          <div class="seg spend" id="spendSeg" hidden><span>つかう分</span></div>
+          <div class="gridlines"></div>
+          <div class="goal-line" id="goalLine" hidden><span class="goal-tag" id="goalTag"></span></div>
+        </div>
+        <div class="legend">
+          <div><span class="sw blue"></span>つかえる <b id="legendBlue">0ポイント</b></div>
+          <div><span class="sw red"></span>まだ つかえない <b id="legendRed">0ポイント</b></div>
+          <div class="capacity-note">四角の大きさはいつも同じ。四角ぜんぶで <b id="legendCap">1,000ポイント</b>（まんたん）</div>
+        </div>
+        <div class="result" id="checkResult" aria-live="polite"></div>
+        <button type="button" class="btn" id="clearPreviewBtn" hidden>もとの表示にもどす</button>
+      </section>
+
+      <section class="card" aria-label="買えるか確認">
+        <h2>これ、買える？</h2>
+        <label for="checkPrice">
+          ほしいものの ポイント
+          <span class="input-row">
+            <input id="checkPrice" aria-label="ほしいもののポイント" type="number" inputmode="numeric" min="1" step="1" placeholder="例：300" />
+            <span class="unit">ポイント</span>
+          </span>
+        </label>
+        <div class="chips" aria-label="よくあるポイント">
+          <button type="button" class="chip" data-check-chip="100">100</button>
+          <button type="button" class="chip" data-check-chip="300">300</button>
+          <button type="button" class="chip" data-check-chip="500">500</button>
+          <button type="button" class="chip" data-check-chip="1000">1,000</button>
+        </div>
+        <button type="button" class="btn primary big" id="checkBtn">たしかめる</button>
+      </section>
+
+      <section class="card" id="parentPanel" hidden aria-label="おうちの人モード">
+        <div class="parent-head">
+          <h2>おうちの人モード</h2>
+          <button type="button" class="btn" id="closeParentBtn">とじる</button>
+        </div>
+        <div class="result" id="parentMsg" aria-live="polite"></div>
+
+        <form id="pinSetupForm" hidden>
+          <p class="note">
+            最初に、おうちの人だけが知っているPIN（数字4〜8桁）を決めてください。
+            お子さんに渡す前に設定すると、ポイントを勝手に変えられません。
+            これは簡単なロックで、強いセキュリティではありません。
+          </p>
+          <label for="pinNew">PIN（数字4〜8桁）
+            <input id="pinNew" aria-label="PIN（数字4〜8桁）" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" />
+          </label>
+          <label for="pinNew2">もう一度入力
+            <input id="pinNew2" aria-label="PINをもう一度入力" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" />
+          </label>
+          <button type="submit" class="btn primary big">PINを決める</button>
+        </form>
+
+        <form id="pinEntryForm" hidden>
+          <p class="note">ポイントを増やしたり使ったりするには、PINを入力してください。</p>
+          <label for="pinInput">PIN
+            <input id="pinInput" aria-label="PIN" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" />
+          </label>
+          <button type="submit" class="btn primary big">ひらく</button>
+          <p class="note">PINを忘れた場合は、バックアップファイルから復元するか、ブラウザのサイトデータを消して最初から設定し直してください（ポイントも消えます）。</p>
+        </form>
+
+        <div id="parentControls" hidden>
+          <h3>ポイントを増やす（お小遣い）</h3>
+          <form id="addForm">
+            <label for="addAmount">増やすポイント
+              <span class="input-row">
+                <input id="addAmount" aria-label="増やすポイント" type="number" inputmode="numeric" min="1" step="1" placeholder="例：500" />
+                <span class="unit">ポイント</span>
+              </span>
+            </label>
+            <div class="chips">
+              <button type="button" class="chip" data-add-chip="10">+10</button>
+              <button type="button" class="chip" data-add-chip="50">+50</button>
+              <button type="button" class="chip" data-add-chip="100">+100</button>
+              <button type="button" class="chip" data-add-chip="500">+500</button>
+              <button type="button" class="chip" data-add-chip="1000">+1,000</button>
+            </div>
+            <label for="addMemo">メモ（任意）
+              <input id="addMemo" aria-label="増やすときのメモ" type="text" maxlength="40" placeholder="例：今週のお小遣い" />
+            </label>
+            <button type="submit" class="btn primary big">増やす</button>
+          </form>
+
+          <hr class="divider" />
+          <h3>ポイントを使う（買い物）</h3>
+          <form id="useForm">
+            <label for="useAmount">使うポイント
+              <span class="hint" id="useHint"></span>
+              <span class="input-row">
+                <input id="useAmount" aria-label="使うポイント" type="number" inputmode="numeric" min="1" step="1" placeholder="例：300" />
+                <span class="unit">ポイント</span>
+              </span>
+            </label>
+            <label for="useMemo">メモ（任意）
+              <input id="useMemo" aria-label="使うときのメモ" type="text" maxlength="40" placeholder="例：おかしを買った" />
+            </label>
+            <button type="submit" class="btn big">使う（減らす）</button>
+          </form>
+
+          <hr class="divider" />
+          <h3>まんたんと、ためる目標</h3>
+          <form id="settingsForm">
+            <label for="capacityInput">まんたん（四角ぜんぶのポイント）
+              <span class="hint">四角の大きさは変わりません。目標の金額に近い数字にすると「あとどれくらい」が伝わりやすくなります。</span>
+              <span class="input-row">
+                <input id="capacityInput" aria-label="まんたん（四角ぜんぶのポイント）" type="number" inputmode="numeric" min="1" step="1" />
+                <span class="unit">ポイント</span>
+              </span>
+            </label>
+            <label for="goalNameInput">ほしいもの（目標の名前・任意）
+              <input id="goalNameInput" aria-label="ほしいもの（目標の名前）" type="text" maxlength="30" placeholder="例：ゲームソフト" />
+            </label>
+            <label for="goalPointsInput">目標のポイント（任意）
+              <span class="input-row">
+                <input id="goalPointsInput" aria-label="目標のポイント" type="number" inputmode="numeric" min="1" step="1" placeholder="例：800" />
+                <span class="unit">ポイント</span>
+              </span>
+            </label>
+            <div class="btn-row">
+              <button type="submit" class="btn primary">設定を保存</button>
+              <button type="button" class="btn" id="clearGoalBtn">目標を消す</button>
+            </div>
+          </form>
+
+          <hr class="divider" />
+          <h3>きろく</h3>
+          <ul class="history" id="historyList"></ul>
+          <p class="note" id="historyEmpty">まだきろくはありません。</p>
+          <div class="btn-row" style="margin-top:12px">
+            <button type="button" class="btn" id="undoBtn">最後の操作を取り消す</button>
+          </div>
+
+          <hr class="divider" />
+          <h3>バックアップと引っ越し</h3>
+          <p class="note">
+            ポイントはこの端末のこのブラウザの中だけに保存されます。
+            機種変更や、保存したHTMLファイルへ移すときは、バックアップを書き出して、移る先で読み込んでください。
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="exportBtn">バックアップを保存</button>
+            <button type="button" class="btn" id="importBtn">バックアップを読み込む</button>
+          </div>
+          <input type="file" id="importFile" aria-label="バックアップファイルを選ぶ" accept="application/json,.json" hidden />
+          <div class="confirm-box" id="importConfirm" hidden>
+            <p id="importSummary" style="margin-top:0"></p>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="importApplyBtn">この内容に置き換える</button>
+              <button type="button" class="btn" id="importCancelBtn">やめる</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <h3>PINの変更とリセット</h3>
+          <form id="pinChangeForm">
+            <label for="pinChangeNew">新しいPIN（数字4〜8桁）
+              <input id="pinChangeNew" aria-label="新しいPIN（数字4〜8桁）" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" />
+            </label>
+            <label for="pinChangeNew2">もう一度入力
+              <input id="pinChangeNew2" aria-label="新しいPINをもう一度入力" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" />
+            </label>
+            <button type="submit" class="btn">PINを変更する</button>
+          </form>
+          <div style="margin-top:18px">
+            <button type="button" class="btn danger" id="resetBtn">すべてのデータを消す</button>
+            <div class="confirm-box" id="resetConfirm" hidden>
+              <p style="margin-top:0"><strong>ポイント、目標、きろく、PINをすべて消します。</strong>元に戻せません。よければ「消す」を押してください。</p>
+              <div class="btn-row">
+                <button type="button" class="btn danger" id="resetApplyBtn">消す</button>
+                <button type="button" class="btn" id="resetCancelBtn">やめる</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:22px">
+            <button type="button" class="btn primary big" id="lockBtn">おわる（ロックする）</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="card" aria-label="ローカルで使う">
+        <h2>ローカルで使う（おうちの人向け）</h2>
+        <p>
+          このアプリは1つのHTMLファイルとして保存できます。保存したファイルは、
+          <strong>ネットワークにつながなくても</strong>開けます。ポイントは、開いた端末のブラウザの中に保存されます。
+        </p>
+        <button type="button" class="btn primary big" id="downloadAppBtn">アプリを保存する（HTML）</button>
+        <div class="result" id="downloadMsg" aria-live="polite"></div>
+        <details>
+          <summary>iPhone・Androidでの使い方と注意</summary>
+          <ol>
+            <li>上のボタンでHTMLファイルを保存します。</li>
+            <li><strong>Android：</strong>Chromeで保存したファイルを開きます。メニューからホーム画面に追加すると、アプリのように開けます。</li>
+            <li><strong>iPhone：</strong>Safariでファイルを開き、共有ボタンから「ホーム画面に追加」すると安定します。ファイルアプリのプレビュー表示では、保存が残らないことがあります。</li>
+            <li>データは「開いたブラウザごと」に別々に保存されます。保存したファイルへ移るときは、おうちの人モードのバックアップで引っ越してください。</li>
+            <li>ブラウザの履歴やサイトデータを消すと、ポイントも消えることがあります。ときどきバックアップを保存しておくと安心です。</li>
+          </ol>
+        </details>
+      </section>
+
+      <footer>
+        ポイントはこの端末のブラウザ内にだけ保存されます。サーバーには送られません。
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Capture the pristine page source so the parent can download this
+        // exact app as one self-contained HTML file for offline use.
+        var APP_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+
+        var STORAGE_KEY = "okozukai-local-v1";
+        var MAX_POINTS = 10000000;
+
+        function defaultState() {
+          return {
+            version: 1,
+            balance: 0,
+            capacity: 1000,
+            goalName: "",
+            goalPoints: 0,
+            pinHash: "",
+            history: []
+          };
+        }
+
+        var storageOk = true;
+        try {
+          var testKey = STORAGE_KEY + "-test";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+        } catch (e) {
+          storageOk = false;
+        }
+
+        function sanitize(raw) {
+          var s = defaultState();
+          if (!raw || typeof raw !== "object") return s;
+          function num(v, fallback) {
+            var n = Math.floor(Number(v));
+            return isFinite(n) && n >= 0 && n <= MAX_POINTS ? n : fallback;
+          }
+          s.balance = num(raw.balance, 0);
+          s.capacity = Math.max(1, num(raw.capacity, 1000));
+          s.goalName = typeof raw.goalName === "string" ? raw.goalName.slice(0, 30) : "";
+          s.goalPoints = num(raw.goalPoints, 0);
+          s.pinHash = typeof raw.pinHash === "string" ? raw.pinHash.slice(0, 64) : "";
+          if (Array.isArray(raw.history)) {
+            s.history = raw.history.slice(0, 200).filter(function (h) {
+              return h && typeof h === "object" && isFinite(Number(h.amount));
+            }).map(function (h) {
+              return {
+                ts: Number(h.ts) || Date.now(),
+                amount: Math.floor(Number(h.amount)),
+                memo: typeof h.memo === "string" ? h.memo.slice(0, 40) : "",
+                balanceAfter: num(h.balanceAfter, 0)
+              };
+            });
+          }
+          return s;
+        }
+
+        function loadState() {
+          if (!storageOk) return defaultState();
+          try {
+            var text = window.localStorage.getItem(STORAGE_KEY);
+            if (!text) return defaultState();
+            return sanitize(JSON.parse(text));
+          } catch (e) {
+            return defaultState();
+          }
+        }
+
+        var state = loadState();
+        var unlocked = false;
+        var previewPrice = null;
+        var pendingImport = null;
+
+        function saveState() {
+          if (!storageOk) return;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            storageOk = false;
+            document.getElementById("storageWarn").hidden = false;
+          }
+        }
+
+        function fmt(n) {
+          return Number(n).toLocaleString("ja-JP");
+        }
+        function pct(part, whole) {
+          if (!whole) return 0;
+          return Math.max(0, Math.min(100, (part / whole) * 100));
+        }
+        function hashPin(pin) {
+          // Simple lock only (not strong security): iterated FNV-1a style hash.
+          var h1 = 0x811c9dc5, h2 = 0x01000193;
+          var text = "okozukai:" + pin;
+          for (var round = 0; round < 2000; round++) {
+            for (var i = 0; i < text.length; i++) {
+              h1 ^= text.charCodeAt(i) + round;
+              h1 = Math.imul(h1, 0x01000193) >>> 0;
+              h2 = (Math.imul(h2 ^ h1, 0x85ebca6b) >>> 0);
+            }
+          }
+          return h1.toString(16) + "-" + h2.toString(16);
+        }
+        function validPin(pin) {
+          return /^[0-9]{4,8}$/.test(pin);
+        }
+        function readAmount(id) {
+          var v = document.getElementById(id).value.trim();
+          if (!/^[0-9]+$/.test(v)) return null;
+          var n = parseInt(v, 10);
+          if (!isFinite(n) || n < 1 || n > MAX_POINTS) return null;
+          return n;
+        }
+
+        var els = {};
+        [
+          "storageWarn", "balanceNum", "goalMsg", "square", "blueLayer",
+          "spendSeg", "shortfallSeg", "goalLine", "goalTag",
+          "legendBlue", "legendRed", "legendCap",
+          "checkPrice", "checkBtn", "checkResult", "clearPreviewBtn",
+          "parentBtn", "parentPanel", "closeParentBtn",
+          "pinSetupForm", "pinEntryForm", "parentControls", "parentMsg",
+          "useHint", "capacityInput", "goalNameInput", "goalPointsInput",
+          "historyList", "historyEmpty", "undoBtn",
+          "importFile", "importConfirm", "importSummary",
+          "resetConfirm", "downloadMsg"
+        ].forEach(function (id) { els[id] = document.getElementById(id); });
+
+        if (!storageOk) els.storageWarn.hidden = false;
+
+        function showResult(el, kind, html) {
+          el.className = "result show " + kind;
+          el.innerHTML = html;
+        }
+        function hideResult(el) {
+          el.className = "result";
+          el.innerHTML = "";
+        }
+        function parentMessage(kind, text) {
+          showResult(els.parentMsg, kind, text);
+        }
+
+        function render() {
+          var balance = state.balance;
+          var capacity = state.capacity;
+          var bluePoints = Math.min(balance, capacity);
+          var redPoints = Math.max(0, capacity - balance);
+
+          els.balanceNum.textContent = fmt(balance);
+          els.legendBlue.textContent = fmt(bluePoints) + "ポイント";
+          els.legendRed.textContent = fmt(redPoints) + "ポイント";
+          els.legendCap.textContent = fmt(capacity) + "ポイント";
+          els.useHint.textContent = "いま使えるのは " + fmt(balance) + "ポイントまでです。";
+
+          // Goal message
+          if (state.goalPoints > 0) {
+            var name = state.goalName || "ほしいもの";
+            if (balance >= state.goalPoints) {
+              els.goalMsg.innerHTML =
+                "「<span class=\"goal-name\"></span>」が買えるようになったよ！";
+              els.goalMsg.querySelector(".goal-name").textContent = name;
+            } else {
+              els.goalMsg.innerHTML =
+                "「<span class=\"goal-name\"></span>」まで あと " +
+                fmt(state.goalPoints - balance) + "ポイント";
+              els.goalMsg.querySelector(".goal-name").textContent = name;
+            }
+          } else {
+            els.goalMsg.textContent = "";
+          }
+
+          // Square layers
+          var bluePct = pct(bluePoints, capacity);
+          els.spendSeg.hidden = true;
+          els.shortfallSeg.hidden = true;
+          els.square.classList.remove("cannot");
+
+          if (previewPrice !== null && previewPrice <= balance) {
+            var remainPct = pct(Math.max(0, Math.min(balance - previewPrice, capacity)), capacity);
+            els.blueLayer.style.height = remainPct + "%";
+            var spendTopPct = pct(Math.min(balance, capacity), capacity);
+            if (spendTopPct > remainPct) {
+              els.spendSeg.hidden = false;
+              els.spendSeg.style.bottom = remainPct + "%";
+              els.spendSeg.style.height = (spendTopPct - remainPct) + "%";
+            }
+          } else if (previewPrice !== null && previewPrice > balance) {
+            els.blueLayer.style.height = bluePct + "%";
+            var shortTopPct = pct(Math.min(previewPrice, capacity), capacity);
+            if (shortTopPct > bluePct) {
+              els.shortfallSeg.hidden = false;
+              els.shortfallSeg.style.bottom = bluePct + "%";
+              els.shortfallSeg.style.height = (shortTopPct - bluePct) + "%";
+            }
+            els.square.classList.add("cannot");
+          } else {
+            els.blueLayer.style.height = bluePct + "%";
+          }
+
+          // Goal line
+          if (state.goalPoints > 0) {
+            els.goalLine.hidden = false;
+            els.goalLine.style.bottom = pct(state.goalPoints, capacity) + "%";
+            els.goalTag.textContent =
+              "目標 " + (state.goalName || "ほしいもの") + " " + fmt(state.goalPoints);
+          } else {
+            els.goalLine.hidden = true;
+          }
+
+          els.square.setAttribute(
+            "aria-label",
+            "まんたん" + fmt(capacity) + "ポイントの四角のうち、使える青い部分は" +
+              fmt(bluePoints) + "ポイント（" + Math.round(bluePct) + "%）、" +
+              "まだ使えない赤い部分は" + fmt(redPoints) + "ポイントです。" +
+              (balance > capacity
+                ? "残高はまんたんを" + fmt(balance - capacity) + "ポイントこえています。"
+                : "")
+          );
+
+          renderHistory();
+          els.undoBtn.disabled = state.history.length === 0;
+        }
+
+        function renderHistory() {
+          els.historyList.innerHTML = "";
+          els.historyEmpty.hidden = state.history.length > 0;
+          state.history.slice(0, 30).forEach(function (h) {
+            var li = document.createElement("li");
+            var left = document.createElement("div");
+            var memo = document.createElement("div");
+            memo.className = "memo";
+            memo.textContent = h.memo || (h.amount >= 0 ? "ポイントを増やした" : "ポイントを使った");
+            var when = document.createElement("div");
+            when.className = "when";
+            var d = new Date(h.ts);
+            when.textContent =
+              d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() +
+              " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+            left.appendChild(memo);
+            left.appendChild(when);
+            var amt = document.createElement("div");
+            amt.className = "amt " + (h.amount >= 0 ? "plus" : "minus");
+            amt.textContent = (h.amount >= 0 ? "+" : "−") + fmt(Math.abs(h.amount));
+            var after = document.createElement("span");
+            after.className = "after";
+            after.textContent = "のこり " + fmt(h.balanceAfter);
+            amt.appendChild(after);
+            li.appendChild(left);
+            li.appendChild(amt);
+            els.historyList.appendChild(li);
+          });
+        }
+
+        function clearPreview() {
+          previewPrice = null;
+          hideResult(els.checkResult);
+          els.clearPreviewBtn.hidden = true;
+          render();
+        }
+
+        function runCheck() {
+          var price = readAmount("checkPrice");
+          if (price === null) {
+            previewPrice = null;
+            render();
+            showResult(els.checkResult, "info",
+              "<span class=\"big-line\">ポイントを入れてね</span>ほしいもののポイントを数字で入れて、「たしかめる」を押してね。");
+            els.clearPreviewBtn.hidden = true;
+            document.getElementById("visualCard").scrollIntoView({ block: "start", behavior: "smooth" });
+            return;
+          }
+          previewPrice = price;
+          render();
+          els.clearPreviewBtn.hidden = false;
+          if (price <= state.balance) {
+            showResult(els.checkResult, "ok",
+              "<span class=\"big-line\">買えるよ！</span>" +
+              fmt(price) + "ポイント使うと、のこりは " + fmt(state.balance - price) +
+              "ポイントだよ。縞模様のところが、使う分だよ。買うときはおうちの人に言ってね。");
+          } else {
+            showResult(els.checkResult, "ng",
+              "<span class=\"big-line\">まだ買えないよ</span>" +
+              "あと " + fmt(price - state.balance) + "ポイントたりないよ。" +
+              "青いところが今ある分、赤い縞模様のところがたりない分だよ。" +
+              "ためれば買えるようになるよ。");
+          }
+          document.getElementById("visualCard").scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+
+        els.checkBtn.addEventListener("click", runCheck);
+        els.checkPrice.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); runCheck(); }
+        });
+        els.clearPreviewBtn.addEventListener("click", clearPreview);
+        document.querySelectorAll("[data-check-chip]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            els.checkPrice.value = btn.getAttribute("data-check-chip");
+            runCheck();
+          });
+        });
+
+        // ----- Parent mode -----
+        function refreshParentPanel() {
+          var hasPin = !!state.pinHash;
+          els.pinSetupForm.hidden = hasPin || unlocked;
+          els.pinEntryForm.hidden = !hasPin || unlocked;
+          els.parentControls.hidden = !unlocked;
+          if (unlocked) {
+            els.capacityInput.value = state.capacity;
+            els.goalNameInput.value = state.goalName;
+            els.goalPointsInput.value = state.goalPoints > 0 ? state.goalPoints : "";
+          }
+        }
+        function openParent() {
+          els.parentPanel.hidden = false;
+          els.parentBtn.setAttribute("aria-expanded", "true");
+          hideResult(els.parentMsg);
+          refreshParentPanel();
+          els.parentPanel.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+        function closeParent() {
+          els.parentPanel.hidden = true;
+          els.parentBtn.setAttribute("aria-expanded", "false");
+        }
+        els.parentBtn.addEventListener("click", function () {
+          if (els.parentPanel.hidden) openParent(); else closeParent();
+        });
+        els.closeParentBtn.addEventListener("click", closeParent);
+        document.getElementById("lockBtn").addEventListener("click", function () {
+          unlocked = false;
+          refreshParentPanel();
+          closeParent();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        els.pinSetupForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pin = document.getElementById("pinNew").value.trim();
+          var pin2 = document.getElementById("pinNew2").value.trim();
+          if (!validPin(pin)) {
+            parentMessage("ng", "PINは数字4〜8桁で入力してください。");
+            return;
+          }
+          if (pin !== pin2) {
+            parentMessage("ng", "2つのPINが同じではありません。もう一度入力してください。");
+            return;
+          }
+          state.pinHash = hashPin(pin);
+          saveState();
+          unlocked = true;
+          document.getElementById("pinNew").value = "";
+          document.getElementById("pinNew2").value = "";
+          refreshParentPanel();
+          parentMessage("ok", "PINを設定しました。最初のお小遣いポイントを入れてみてください。");
+        });
+
+        els.pinEntryForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pin = document.getElementById("pinInput").value.trim();
+          if (hashPin(pin) === state.pinHash) {
+            unlocked = true;
+            document.getElementById("pinInput").value = "";
+            refreshParentPanel();
+            hideResult(els.parentMsg);
+          } else {
+            parentMessage("ng", "PINが違います。もう一度入力してください。");
+          }
+        });
+
+        function addHistory(amount, memo) {
+          state.history.unshift({
+            ts: Date.now(),
+            amount: amount,
+            memo: memo || "",
+            balanceAfter: state.balance
+          });
+          state.history = state.history.slice(0, 200);
+        }
+
+        document.querySelectorAll("[data-add-chip]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var input = document.getElementById("addAmount");
+            var current = parseInt(input.value, 10);
+            var add = parseInt(btn.getAttribute("data-add-chip"), 10);
+            input.value = (isFinite(current) ? current : 0) + add;
+          });
+        });
+
+        document.getElementById("addForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var amount = readAmount("addAmount");
+          if (amount === null) {
+            parentMessage("ng", "増やすポイントを数字で入力してください。");
+            return;
+          }
+          if (state.balance + amount > MAX_POINTS) {
+            parentMessage("ng", "ポイントが大きすぎます。");
+            return;
+          }
+          state.balance += amount;
+          addHistory(amount, document.getElementById("addMemo").value.trim());
+          saveState();
+          document.getElementById("addAmount").value = "";
+          document.getElementById("addMemo").value = "";
+          previewPrice = null;
+          els.clearPreviewBtn.hidden = true;
+          hideResult(els.checkResult);
+          render();
+          parentMessage("ok", fmt(amount) + "ポイント増やしました。いま " + fmt(state.balance) + "ポイントです。");
+        });
+
+        document.getElementById("useForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var amount = readAmount("useAmount");
+          if (amount === null) {
+            parentMessage("ng", "使うポイントを数字で入力してください。");
+            return;
+          }
+          if (amount > state.balance) {
+            parentMessage("ng",
+              "ポイントがたりません。いま使えるのは " + fmt(state.balance) +
+              "ポイントで、あと " + fmt(amount - state.balance) + "ポイントたりません。減らしていません。");
+            return;
+          }
+          state.balance -= amount;
+          addHistory(-amount, document.getElementById("useMemo").value.trim());
+          saveState();
+          document.getElementById("useAmount").value = "";
+          document.getElementById("useMemo").value = "";
+          previewPrice = null;
+          els.clearPreviewBtn.hidden = true;
+          hideResult(els.checkResult);
+          render();
+          parentMessage("ok", fmt(amount) + "ポイント使いました。のこり " + fmt(state.balance) + "ポイントです。");
+        });
+
+        document.getElementById("settingsForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var capacity = readAmount("capacityInput");
+          if (capacity === null) {
+            parentMessage("ng", "まんたんは1以上の数字で入力してください。");
+            return;
+          }
+          var goalName = els.goalNameInput.value.trim();
+          var goalText = els.goalPointsInput.value.trim();
+          var goalPoints = 0;
+          if (goalText !== "") {
+            goalPoints = readAmount("goalPointsInput");
+            if (goalPoints === null) {
+              parentMessage("ng", "目標のポイントは1以上の数字で入力してください。");
+              return;
+            }
+          }
+          var note = "";
+          if (goalPoints > capacity) {
+            capacity = goalPoints;
+            els.capacityInput.value = capacity;
+            note = "目標が見えるように、まんたんを目標と同じ " + fmt(capacity) + "ポイントに合わせました。";
+          }
+          state.capacity = capacity;
+          state.goalName = goalPoints > 0 ? goalName : "";
+          state.goalPoints = goalPoints;
+          saveState();
+          render();
+          parentMessage("ok", "設定を保存しました。" + note);
+        });
+
+        document.getElementById("clearGoalBtn").addEventListener("click", function () {
+          state.goalName = "";
+          state.goalPoints = 0;
+          els.goalNameInput.value = "";
+          els.goalPointsInput.value = "";
+          saveState();
+          render();
+          parentMessage("ok", "目標を消しました。");
+        });
+
+        els.undoBtn.addEventListener("click", function () {
+          var last = state.history[0];
+          if (!last) return;
+          var restored = state.balance - last.amount;
+          if (restored < 0) {
+            parentMessage("ng", "取り消すとポイントがマイナスになるため、取り消せません。");
+            return;
+          }
+          state.balance = restored;
+          state.history.shift();
+          saveState();
+          previewPrice = null;
+          els.clearPreviewBtn.hidden = true;
+          hideResult(els.checkResult);
+          render();
+          parentMessage("ok", "最後の操作を取り消しました。いま " + fmt(state.balance) + "ポイントです。");
+        });
+
+        // ----- Backup -----
+        function downloadBlob(blob, filename) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        function dateStamp() {
+          var d = new Date();
+          return d.getFullYear() +
+            ("0" + (d.getMonth() + 1)).slice(-2) +
+            ("0" + d.getDate()).slice(-2);
+        }
+
+        document.getElementById("exportBtn").addEventListener("click", function () {
+          var backup = {
+            app: "okozukai-local",
+            exportedAt: new Date().toISOString(),
+            state: state
+          };
+          downloadBlob(
+            new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }),
+            "お小遣いバックアップ-" + dateStamp() + ".json"
+          );
+          parentMessage("ok", "バックアップファイルを保存しました。大切に保管してください。");
+        });
+
+        document.getElementById("importBtn").addEventListener("click", function () {
+          els.importFile.value = "";
+          els.importFile.click();
+        });
+        els.importFile.addEventListener("change", function () {
+          var file = els.importFile.files && els.importFile.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result));
+              var raw = parsed && parsed.state ? parsed.state : parsed;
+              pendingImport = sanitize(raw);
+              els.importSummary.textContent =
+                "読み込んだ内容：残高 " + fmt(pendingImport.balance) + "ポイント、まんたん " +
+                fmt(pendingImport.capacity) + "ポイント" +
+                (pendingImport.goalPoints > 0
+                  ? "、目標「" + (pendingImport.goalName || "ほしいもの") + "」" + fmt(pendingImport.goalPoints) + "ポイント"
+                  : "") +
+                "。いまのデータをこの内容に置き換えますか？";
+              els.importConfirm.hidden = false;
+            } catch (err) {
+              pendingImport = null;
+              parentMessage("ng", "このファイルは読み込めませんでした。バックアップファイルを選んでください。");
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById("importApplyBtn").addEventListener("click", function () {
+          if (!pendingImport) return;
+          state = pendingImport;
+          pendingImport = null;
+          els.importConfirm.hidden = true;
+          saveState();
+          previewPrice = null;
+          els.clearPreviewBtn.hidden = true;
+          hideResult(els.checkResult);
+          refreshParentPanel();
+          render();
+          parentMessage("ok", "バックアップを読み込みました。いま " + fmt(state.balance) + "ポイントです。");
+        });
+        document.getElementById("importCancelBtn").addEventListener("click", function () {
+          pendingImport = null;
+          els.importConfirm.hidden = true;
+        });
+
+        // ----- PIN change / reset -----
+        document.getElementById("pinChangeForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pin = document.getElementById("pinChangeNew").value.trim();
+          var pin2 = document.getElementById("pinChangeNew2").value.trim();
+          if (!validPin(pin)) {
+            parentMessage("ng", "新しいPINは数字4〜8桁で入力してください。");
+            return;
+          }
+          if (pin !== pin2) {
+            parentMessage("ng", "2つのPINが同じではありません。");
+            return;
+          }
+          state.pinHash = hashPin(pin);
+          saveState();
+          document.getElementById("pinChangeNew").value = "";
+          document.getElementById("pinChangeNew2").value = "";
+          parentMessage("ok", "PINを変更しました。");
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          els.resetConfirm.hidden = false;
+        });
+        document.getElementById("resetCancelBtn").addEventListener("click", function () {
+          els.resetConfirm.hidden = true;
+        });
+        document.getElementById("resetApplyBtn").addEventListener("click", function () {
+          state = defaultState();
+          unlocked = false;
+          pendingImport = null;
+          els.resetConfirm.hidden = true;
+          els.importConfirm.hidden = true;
+          saveState();
+          previewPrice = null;
+          els.clearPreviewBtn.hidden = true;
+          hideResult(els.checkResult);
+          refreshParentPanel();
+          render();
+          parentMessage("ok", "すべてのデータを消しました。PINの設定からやり直せます。");
+        });
+
+        // ----- Download the app itself for offline use -----
+        document.getElementById("downloadAppBtn").addEventListener("click", function () {
+          downloadBlob(
+            new Blob([APP_HTML], { type: "text/html;charset=utf-8" }),
+            "お小遣い管理アプリ.html"
+          );
+          showResult(els.downloadMsg, "info",
+            "HTMLファイルを保存しました。保存したファイルを開けば、ネットワークなしで使えます。" +
+            "ポイントは開いたブラウザごとに別々に保存されるので、移るときはおうちの人モードのバックアップを使ってください。");
+        });
+
+        render();
+      })();
+    </script>
+  
+    <script>
+      (function () {
+        var deferredPrompt = null;
+        function showBar(message, buttonLabel, onClick) {
+          if (document.getElementById("pwaBar")) return;
+          var bar = document.createElement("div");
+          bar.id = "pwaBar";
+          bar.setAttribute("role", "status");
+          bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#17233a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:15px;line-height:1.5;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+          var text = document.createElement("span");
+          text.textContent = message;
+          text.style.flex = "1 1 220px";
+          bar.appendChild(text);
+          if (buttonLabel && onClick) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = buttonLabel;
+            btn.style.cssText = "min-height:48px;padding:10px 18px;border:0;border-radius:999px;background:#1c6fe0;color:#fff;font-weight:700;font-size:16px";
+            btn.addEventListener("click", onClick);
+            bar.appendChild(btn);
+          }
+          var close = document.createElement("button");
+          close.type = "button";
+          close.textContent = "閉じる";
+          close.setAttribute("aria-label", "この案内を閉じる");
+          close.style.cssText = "min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fff;font-size:15px";
+          close.addEventListener("click", function () { bar.remove(); });
+          bar.appendChild(close);
+          document.body.appendChild(bar);
+        }
+
+        var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+        if (window.location.protocol === "file:") {
+          // file:// is not a secure context: service workers / install are unavailable by browser design.
+          showBar("この開き方（ダウンロードしたファイル）では、ブラウザの仕様でインストールはできません。アプリ自体はこのまま使えて、ポイントはこのブラウザに保存されます。インストールするには、同梱の手順書のとおりHTTPSの場所に置いて開いてください。");
+          return;
+        }
+
+        if ("serviceWorker" in navigator && window.isSecureContext) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+          });
+        }
+
+        if (!isStandalone) {
+          window.addEventListener("beforeinstallprompt", function (event) {
+            event.preventDefault();
+            deferredPrompt = event;
+            showBar("このアプリをホーム画面にインストールできます。インストール後はネットワークなしで起動でき、ポイントはこの端末の中だけに保存されます。", "インストール", function () {
+              if (!deferredPrompt) return;
+              deferredPrompt.prompt();
+              deferredPrompt.userChoice.then(function () {
+                deferredPrompt = null;
+                var bar = document.getElementById("pwaBar");
+                if (bar) bar.remove();
+              });
+            });
+          });
+          var isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+          var isSafari = /safari/i.test(window.navigator.userAgent) && !/crios|fxios|edgios/i.test(window.navigator.userAgent);
+          if (isIOS && isSafari) {
+            showBar("ホーム画面に追加するには、Safari下の共有ボタンから「ホーム画面に追加」を選んでください。追加後はネットワークなしで起動できます。");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
