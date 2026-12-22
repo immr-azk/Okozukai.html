@@ -401,10 +401,15 @@
         transform: translateX(-50%);
         bottom: calc(96px + env(safe-area-inset-bottom, 0px));
         z-index: 60;
+        top: auto;
+        height: fit-content;
         width: fit-content;
         max-width: min(560px, calc(100vw - 28px));
         text-align: center;
         margin: 0;
+        padding: 8px 16px;
+        line-height: 1.4;
+        border-radius: 999px;
         box-shadow: 0 14px 36px rgba(23, 45, 82, 0.32);
         cursor: pointer;
       }
