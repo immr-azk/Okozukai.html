@@ -1,12 +1,15 @@
 // お小遣い管理アプリ Service Worker
 // アプリ本体だけを端末にキャッシュします。ポイントのデータは localStorage にあり、
 // ネットワークへ送信されることはありません。
-const CACHE_NAME = "okozukai-pwa-v3-piggy-icon";
+const CACHE_NAME = "okozukai-pwa-v4-real-icons";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
