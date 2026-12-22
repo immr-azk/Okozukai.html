@@ -1042,6 +1042,16 @@
           render();
         }
 
+        function positionCheckPopup() {
+          // Place the popup just above the たしかめる button.
+          var rect = els.checkBtn.getBoundingClientRect();
+          els.checkResult.style.bottom =
+            Math.max(96, window.innerHeight - rect.top + 10) + "px";
+        }
+        window.addEventListener("resize", function () {
+          if (els.checkResult.classList.contains("show")) positionCheckPopup();
+        });
+
         function runCheck() {
           var price = readAmount("checkPrice");
           if (price === null) {
@@ -1050,6 +1060,7 @@
             showResult(els.checkResult, "info",
               "<span class=\"big-line\">ポイントを入れてね</span>ほしいもののポイントを数字で入れて、「たしかめる」を押してね。");
             els.clearPreviewBtn.hidden = true;
+            positionCheckPopup();
             return;
           }
           previewPrice = price;
@@ -1067,6 +1078,7 @@
               "青いところが今ある分、赤い縞模様のところがたりない分だよ。" +
               "ためれば買えるようになるよ。");
           }
+          positionCheckPopup();
         }
 
         els.checkBtn.addEventListener("click", runCheck);
